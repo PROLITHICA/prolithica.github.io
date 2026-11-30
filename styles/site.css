@@ -1528,7 +1528,6 @@ textarea::placeholder {
   position: relative;
   isolation: isolate;
 }
-.about-section::before,
 #approach::before {
   content: "";
   position: absolute;
@@ -1540,12 +1539,6 @@ textarea::placeholder {
   mix-blend-mode: multiply;
   mask-image: radial-gradient(ellipse at center, #000 30%, transparent 74%);
 }
-.about-section::before {
-  background-image: url("../public/assets/illustrations/developer-reference.jpeg");
-  background-size: auto 115%;
-  background-position: 10% 50%;
-  opacity: 0.18;
-}
 #approach::before {
   background-image: url("../public/assets/illustrations/handshake-reference.jpeg");
   background-size: 790px auto;
@@ -1553,11 +1546,6 @@ textarea::placeholder {
   opacity: 0.09;
 }
 @media (max-width: 650px) {
-  .about-section::before {
-    background-size: 650px auto;
-    background-position: 40% 15%;
-    opacity: 0.14;
-  }
   #approach::before {
     background-size: auto 90%;
     background-position: 52% 70%;
@@ -1565,19 +1553,6 @@ textarea::placeholder {
   }
 }
 
-/* Keep the complete developer artwork separate from the About text. */
-.about-section::before {
-  display: none;
-}
-.about-illustration {
-  width: 100%;
-  margin: 30px auto 0;
-}
-.about-illustration img {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-}
 .csr-artwork {
   margin: 0 0 90px;
 }
@@ -1594,9 +1569,6 @@ textarea::placeholder {
 @media (max-width: 650px) {
   .csr-artwork {
     margin-bottom: 65px;
-  }
-  .about-illustration {
-    margin-top: 24px;
   }
 }
 

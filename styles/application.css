@@ -151,13 +151,6 @@ progress::-moz-progress-bar {
   padding: 30px 32px;
   overflow: hidden;
 }
-.application-art img {
-  width: 100%;
-  height: 70%;
-  object-fit: contain;
-  flex: 1;
-  min-height: 0;
-}
 .application-art p {
   font-size: 28px;
   line-height: 1.2;
@@ -202,30 +195,14 @@ progress::-moz-progress-bar {
   .application-art {
     position: relative;
     top: auto;
-    height: 320px;
+    height: auto;
     min-height: 0;
     margin: 0 24px 30px;
     border-radius: 20px;
-    padding: 20px;
-    display: grid;
-    grid-template-columns: 1fr 1.3fr;
-    grid-template-rows: 1fr auto;
-  }
-  .application-art img {
-    grid-column: 2;
-    grid-row: 1/3;
-    height: 100%;
-    width: 100%;
+    padding: 28px 20px 20px;
   }
   .application-art p {
-    grid-column: 1;
-    grid-row: 1;
-    align-self: end;
     font-size: 22px;
-  }
-  .application-art > span {
-    grid-column: 1;
-    grid-row: 2;
   }
   .application-home {
     margin-bottom: 30px;
