@@ -8,6 +8,12 @@ var legacy = location.pathname.match(/^\/(prolithicaos|system)(?=\/|$)/i);
 if (legacy && legacy[0] !== '/system') {
   location.replace('/system' + location.pathname.slice(legacy[0].length) + location.search + location.hash);
 }
+// Deep links inside the app (e.g. /system/login, /system/activate?...): hand the
+// route to the app's index page, which restores the address before routing.
+var app = location.pathname.match(/^\/system\/(.+)$/);
+if (app) {
+  location.replace('/system/?p=' + encodeURIComponent(app[1]) + (location.search ? '&' + location.search.slice(1) : '') + location.hash);
+}
 </script></head>
-<body><h1>Page not found</h1><p><a href="/">Visit Prolithica</a> or <a href="/prolithicaos/login">sign in to Prolithica OS</a>.</p></body>
+<body><h1>Page not found</h1><p><a href="/">Visit Prolithica</a> or <a href="/system/login">sign in to Prolithica OS</a>.</p></body>
 </html>
