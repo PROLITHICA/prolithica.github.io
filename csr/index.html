@@ -10,7 +10,7 @@
       /* Apply a saved light/dark choice before first paint (no flash). */
       (function () {
         try {
-          var t = localStorage.getItem("prolithica-theme");
+          var t = localStorage.getItem("prolithica.theme") || localStorage.getItem("prolithica-theme") || localStorage.getItem("pl.theme");
           if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
         } catch (e) {}
       })();
@@ -23,10 +23,10 @@
     <link
       rel="icon"
       type="image/svg+xml"
-      href="../public/assets/prolithica-panther-icon.svg?v=202611301602"
+      href="../public/assets/prolithica-panther-icon.svg?v=202611301615"
     />
-    <link rel="stylesheet" href="../styles/site.css?v=202611301602" />
-    <script type="module" src="../scripts/site.js?v=202611301602"></script>
+    <link rel="stylesheet" href="../styles/site.css?v=202611301615" />
+    <script type="module" src="../scripts/site.js?v=202611301615"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
         </nav>
         <a class="wordmark" href="../" aria-label="Prolithica home"
           ><img
-            src="../public/assets/prolithica-lockup.svg?v=202611301602"
+            src="../public/assets/prolithica-lockup.svg?v=202611301615"
             alt="PROLITHICA"
             width="540"
             height="104"
@@ -232,7 +232,7 @@
         <div>
           <a class="wordmark" href="../"
             ><img
-              src="../public/assets/prolithica-lockup.svg?v=202611301602"
+              src="../public/assets/prolithica-lockup.svg?v=202611301615"
               alt="PROLITHICA"
               width="442"
               height="104"
