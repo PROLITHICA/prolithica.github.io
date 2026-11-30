@@ -962,9 +962,20 @@ textarea::placeholder {
   font-size: 11px;
   color: #65725e;
 }
+.footer-bottom,
+.footer-bottom > div {
+  align-items: center;
+}
 .footer-bottom > div {
   display: flex;
   gap: 26px;
+}
+.footer-bottom a {
+  display: inline-flex;
+  align-items: center;
+}
+.footer-bottom .arrow-circle {
+  margin-block: -8px;
 }
 .legal-page {
   max-width: 820px;
