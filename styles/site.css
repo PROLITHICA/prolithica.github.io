@@ -11,7 +11,7 @@
   font-display: swap;
 }
 :root {
-  --paper: #f8f9f5;
+  --paper: #ffffff;
   --ink: #17271f;
   --muted: #566258;
   --green: #254f36;
@@ -36,16 +36,6 @@ body {
   font-size: 16px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-}
-body:before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background: url("../public/assets/illustrations/code-background.svg") center
-    top/1500px auto repeat-y;
-  opacity: 0.48;
-  pointer-events: none;
-  z-index: -1;
 }
 a {
   color: inherit;
@@ -147,7 +137,7 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(248, 249, 245, 0.96);
+  background: rgba(255, 255, 255, 0.96);
   border-bottom: 1px solid #d5ddd299;
   backdrop-filter: blur(12px);
 }
@@ -286,7 +276,7 @@ a:hover {
 }
 .secondary {
   border-color: #cbd4c7;
-  background: #f8f9f5a6;
+  background: #ffffffa6;
 }
 .secondary:hover {
   background: var(--sage);
@@ -500,16 +490,12 @@ a:hover {
   max-width: 850px;
 }
 .about-section {
-  background: #eaf0e53d;
   border-block: 1px solid #d5ddd280;
 }
 .about-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 5fr 6fr;
   gap: 100px;
-}
-.about-grid.page-width {
-  width: min(2000px, calc(100% - 40px));
 }
 .about-grid .text-link {
   margin-top: 35px;
@@ -537,18 +523,65 @@ a:hover {
   height: 18px;
 }
 .reasons {
-  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 80px;
+  border-top: 1px solid var(--line);
+  counter-reset: reason;
 }
 .reasons > div {
-  padding: 20px 0;
-  border-top: 1px solid var(--line);
+  counter-increment: reason;
+  padding: 26px 28px 36px;
+  border-bottom: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.reasons > div:nth-child(4n + 1) {
+  border-left: 0;
+  padding-left: 0;
+}
+.reasons > div::before {
+  content: counter(reason, decimal-leading-zero);
+  display: block;
+  margin-bottom: 34px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--green);
 }
 .reasons h3 {
   font-size: 19px;
-  margin-bottom: 8px;
+  line-height: 1.3;
+  margin-bottom: 10px;
 }
 .reasons p {
   font-size: 14px;
+}
+@media (max-width: 1000px) {
+  .reasons {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 60px;
+  }
+  .reasons > div:nth-child(4n + 1) {
+    border-left: 1px solid var(--line);
+    padding-left: 28px;
+  }
+  .reasons > div:nth-child(odd) {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+@media (max-width: 650px) {
+  .reasons {
+    grid-template-columns: 1fr;
+    margin-top: 45px;
+  }
+  .reasons > div,
+  .reasons > div:nth-child(4n + 1) {
+    border-left: 0;
+    padding: 22px 0 26px;
+  }
+  .reasons > div::before {
+    margin-bottom: 14px;
+  }
 }
 .capability-row {
   display: grid;
