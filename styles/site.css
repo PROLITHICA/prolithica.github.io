@@ -186,8 +186,6 @@ a:hover {
 .wordmark img {
   width: 246px;
   height: auto;
-  filter: none;
-  mix-blend-mode: multiply;
 }
 .menu-toggle {
   display: none;
