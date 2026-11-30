@@ -49,13 +49,13 @@ progress {
   margin: 12px 0 35px;
 }
 progress::-webkit-progress-bar {
-  background: #e0e4dd;
+  background: var(--c-e0e4dd);
 }
 progress::-webkit-progress-value {
-  background: #000;
+  background: var(--primary);
 }
 progress::-moz-progress-bar {
-  background: #000;
+  background: var(--primary);
 }
 .conversation-question {
   font-size: 32px;
@@ -67,7 +67,7 @@ progress::-moz-progress-bar {
 .typed-question:after {
   content: "▏";
   font-weight: 400;
-  color: #727970;
+  color: var(--c-727970);
 }
 .typed-question.finished:after {
   content: "";
@@ -82,7 +82,7 @@ progress::-moz-progress-bar {
   font-size: 18px;
   background: transparent;
   border: 0;
-  border-bottom: 1px solid #a8b2a2;
+  border-bottom: 1px solid var(--c-a8b2a2);
   border-radius: 0;
   padding: 15px 0;
   min-height: 58px;
@@ -110,7 +110,7 @@ progress::-moz-progress-bar {
 }
 #application-error {
   font-size: 13px;
-  color: #8c3424;
+  color: var(--danger);
   margin-top: 18px;
 }
 #application-review {
@@ -143,8 +143,8 @@ progress::-moz-progress-bar {
   top: 96px;
   min-height: calc(100vh - 96px);
   height: calc(100vh - 96px);
-  background: #000;
-  color: #fff;
+  background: var(--art-bg);
+  color: var(--art-text);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -154,13 +154,13 @@ progress::-moz-progress-bar {
 .application-art p {
   font-size: 28px;
   line-height: 1.2;
-  color: #eee;
+  color: var(--art-text);
   letter-spacing: -0.035em;
   margin: 12px 0 20px;
 }
 .application-art > span {
   font-size: 10px;
-  color: #a0a0a0;
+  color: var(--art-muted);
 }
 .application-layout ~ .site-footer {
   border-top: 1px solid var(--line);

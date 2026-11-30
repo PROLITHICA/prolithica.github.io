@@ -3,7 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1512" media="(prefers-color-scheme: dark)" />
+    <script>
+      /* Apply a saved light/dark choice before first paint (no flash). */
+      (function () {
+        try {
+          var t = localStorage.getItem("prolithica-theme");
+          if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
     <title>Privacy policy — Prolithica Technologies</title>
     <meta
       name="description"
@@ -12,10 +23,10 @@
     <link
       rel="icon"
       type="image/svg+xml"
-      href="public/assets/prolithica-panther-icon.svg?v=202611301520"
+      href="public/assets/prolithica-panther-icon.svg?v=202611301554"
     />
-    <link rel="stylesheet" href="styles/site.css?v=202611301520" />
-    <script type="module" src="scripts/site.js?v=202611301520"></script>
+    <link rel="stylesheet" href="styles/site.css?v=202611301554" />
+    <script type="module" src="scripts/site.js?v=202611301554"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -27,7 +38,7 @@
         </nav>
         <a class="wordmark" href="./" aria-label="Prolithica home"
           ><img
-            src="public/assets/prolithica-lockup.svg?v=202611301520"
+            src="public/assets/prolithica-lockup.svg?v=202611301554"
             alt="PROLITHICA"
             width="540"
             height="104"
@@ -174,7 +185,7 @@
         <div>
           <a class="wordmark" href="./"
             ><img
-              src="public/assets/prolithica-lockup.svg?v=202611301520"
+              src="public/assets/prolithica-lockup.svg?v=202611301554"
               alt="PROLITHICA"
               width="442"
               height="104"

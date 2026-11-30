@@ -134,6 +134,50 @@ if (location.hash) {
   else addEventListener("load", () => requestAnimationFrame(cleanUrl), { once: true });
 }
 
+// ── Light / dark theme ─────────────────────────────────────────────────────
+// With no saved choice the site follows the device setting (and keeps
+// following it live). Choosing a theme with the toggle is remembered.
+const THEME_KEY = "prolithica-theme";
+const darkQuery = matchMedia("(prefers-color-scheme: dark)");
+const themeIcons = `<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7Z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>`;
+function currentTheme() {
+  return document.documentElement.dataset.theme || (darkQuery.matches ? "dark" : "light");
+}
+function paintToggles() {
+  const dark = currentTheme() === "dark";
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  document.querySelectorAll(".theme-toggle").forEach((button) => {
+    const label = dark ? "Switch to light mode" : "Switch to dark mode";
+    button.setAttribute("aria-label", label);
+    button.title = label;
+    const text = button.querySelector(".theme-toggle-text");
+    if (text) text.textContent = dark ? "Light mode" : "Dark mode";
+  });
+}
+function makeToggle(withText) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "theme-toggle";
+  button.innerHTML = themeIcons + (withText ? '<span class="theme-toggle-text"></span>' : "");
+  button.addEventListener("click", () => {
+    const next = currentTheme() === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem(THEME_KEY, next); } catch (error) { /* private mode */ }
+    paintToggles();
+  });
+  return button;
+}
+document.querySelector(".nav-right")?.append(makeToggle(false));
+document.querySelector("#mobile-menu")?.append(makeToggle(true));
+darkQuery.addEventListener("change", () => {
+  let saved = null;
+  try { saved = localStorage.getItem(THEME_KEY); } catch (error) { /* ignore */ }
+  if (saved) return;
+  delete document.documentElement.dataset.theme;
+  paintToggles();
+});
+paintToggles();
+
 const toggle = document.querySelector(".menu-toggle");
 const menu = document.querySelector("#mobile-menu");
 function closeMenu(returnFocus = false) {
