@@ -102,6 +102,38 @@ function installScrollMotion() {
 }
 
 installScrollMotion();
+// Keep the address bar clean: in-page links scroll without adding "#section".
+function cleanUrl() {
+  if (location.hash) {
+    history.replaceState(history.state, "", location.pathname + location.search);
+  }
+}
+document.addEventListener("click", (event) => {
+  if (event.defaultPrevented || event.button !== 0) return;
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target.closest("a[href*='#']");
+  if (!link || link.target === "_blank") return;
+  if (link.origin !== location.origin || link.pathname !== location.pathname) return;
+  event.preventDefault();
+  const id = decodeURIComponent(link.hash.slice(1));
+  const target = id && document.getElementById(id);
+  if (target) {
+    target.scrollIntoView();
+    if (!target.matches("a, button, input, select, textarea, [tabindex]")) {
+      target.tabIndex = -1;
+    }
+    target.focus({ preventScroll: true });
+  } else {
+    window.scrollTo({ top: 0 });
+  }
+  cleanUrl();
+});
+// Arriving from another page via a section link: let the browser jump, then tidy.
+if (location.hash) {
+  if (document.readyState === "complete") requestAnimationFrame(cleanUrl);
+  else addEventListener("load", () => requestAnimationFrame(cleanUrl), { once: true });
+}
+
 const toggle = document.querySelector(".menu-toggle");
 const menu = document.querySelector("#mobile-menu");
 function closeMenu(returnFocus = false) {
