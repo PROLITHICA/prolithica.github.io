@@ -2,8 +2,11 @@
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found · Prolithica</title>
 <script>
-if (/^\/PROLITHICAOS(?:\/|$)/.test(location.pathname)) {
-  location.replace('/prolithicaos' + location.pathname.slice('/PROLITHICAOS'.length) + location.search + location.hash);
+// The internal system lives at /system/. Send old /prolithicaos links and
+// differently-cased spellings there, keeping the rest of the path.
+var legacy = location.pathname.match(/^\/(prolithicaos|system)(?=\/|$)/i);
+if (legacy && legacy[0] !== '/system') {
+  location.replace('/system' + location.pathname.slice(legacy[0].length) + location.search + location.hash);
 }
 </script></head>
 <body><h1>Page not found</h1><p><a href="/">Visit Prolithica</a> or <a href="/prolithicaos/login">sign in to Prolithica OS</a>.</p></body>
